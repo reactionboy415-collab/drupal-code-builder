@@ -82,6 +82,8 @@ class PluginClassBase extends PHPClassFileWithInjection {
   public function requiredComponents(): array {
     $components = parent::requiredComponents();
 
+    $components['parent']['default'] = '\Drupal\Core\Plugin\PluginBase';
+
     // TODO: remove this once tests are updated.
     if (isset($components['construct'])) {
       $components['construct']['use_primitive_parameter_type_declarations'] = FALSE;
